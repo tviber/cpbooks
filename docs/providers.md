@@ -34,3 +34,11 @@ CPBOOKS_ALLOWED_ORIGINS=http://127.0.0.1:11434 npm run api
 `POST /api/generate` 接收 `{"prompt":"演示两次区间加法"}`，或附带 `providerId` 和 `model` 指定已启用的模型。服务端通过 Vercel AI SDK 调用 `<前缀>/chat/completions`。输出上限为 4000 tokens（需支持 `max_tokens`）。先使用 JSON 模式；仅当服务商以 HTTP 400 或 422 明确拒绝 JSON 格式参数时，才去掉该参数重试一次。模板提示始终保留。
 
 模型只提供[算法输入与操作](../src/lessons/cards/recipe.js)。解析和验证通过后返回 `{"card":…}`，推演结果由本地算法计算。无效卡片返回 422，不会执行模型输出或自动重复付费请求。
+
+例：「数组 3 1 4 2 5 3 6 2，求 [1,8] 中所有非空连续子数组的最小值之和。」对应的配方：
+
+```json
+{"version":1,"engine":"subarray-min-sum","values":[3,1,4,2,5,3,6,2],"range":[1,8]}
+```
+
+`values` 含 1 至 12 个整数（−999 到 999），`range` 为从 1 开始的闭区间。单调栈计算两端贡献，稀疏表查询最靠左的最小值位置；拖动端点不会再请求模型。若模型判定主题或数据超出模板范围，返回 `{"version":1,"engine":"unsupported"}`，API 以 422 `unsupported_topic` 提示，不生成替代卡。

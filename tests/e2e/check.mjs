@@ -57,6 +57,13 @@ try {
     assert.ok(await next.isDisabled());
     await result(distance);
   }
+  async function minima(l, r, pivot, total) {
+    assert.equal(await field('左端点 l').inputValue(), String(l));
+    assert.equal(await field('右端点 r').inputValue(), String(r));
+    assert.equal((await page.getByTestId('minima-pivot').innerText()).trim(), String(pivot));
+    assert.equal((await page.getByTestId('minima-total').innerText()).trim(), String(total));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'minima page overflow');
+  }
   async function action(method, path, run, status = 200) {
     const pending = page.waitForResponse(r => r.request().method() === method && r.url().endsWith(path));
     const [response] = await Promise.all([pending, run()]);
@@ -116,7 +123,7 @@ try {
   await link('生成卡片').click();
   for (const prompt of Object.keys(replies)) {
     await field('知识点或问题').fill(prompt);
-    const bad = ['未知模板', '残缺回复'].includes(prompt);
+    const bad = ['未知模板', '残缺回复', '网络流'].includes(prompt);
     const before = mock.calls.length;
     const data = await action('POST', '/api/generate', () => button('生成').click(), bad ? 422 : 200);
     const calls = mock.calls.slice(before);
@@ -126,11 +133,22 @@ try {
     if (calls.length > 1) assert.equal(calls[1].response_format, undefined);
     for (const call of calls) assert.equal(call.model, 'custom/math');
     if (bad) {
-      assert.equal(data.code, 'invalid_card');
+      assert.equal(data.code, prompt === '网络流' ? 'unsupported_topic' : 'invalid_card');
+      assert.equal(await page.getByTestId('minima-total').count(), 0);
       await page.getByText(data.error, {exact:true}).waitFor();
     } else {
       await page.getByRole('heading', {name:data.card.title}).waitFor();
-      if (prompt === '最短路') await finishGraph('3');
+      if (prompt === '子数组最小值之和') {
+        assert.ok(calls[0].messages.some(m => m.role === 'system' && m.content.includes('subarray-min-sum')));
+        await minima(2, 7, 4, 64);
+        await field('左端点 l').press('ArrowLeft');
+        await minima(1, 7, 4, 86);
+        await field('左端点 l').press('ArrowRight');
+        await minima(2, 7, 4, 64);
+        await field('右端点 r').press('ArrowLeft');
+        await minima(2, 6, 4, 44);
+        await shot('mobile-generated-minima');
+      } else if (prompt === '最短路') await finishGraph('3');
       else await sequence(prompt === '区间加法' ? 'generated' : undefined);
     }
     console.log('OK:', prompt);
@@ -153,6 +171,19 @@ try {
   await page.reload();
   await link('生成卡片').click();
   await page.getByRole('alert').waitFor();
+  await link('区间最小值和').click();
+  await minima(1, 8, 2, 72);
+  await shot('mobile-minima');
+  await page.getByText('Lᵢ 和 Rᵢ 怎么算？', { exact:true }).click();
+  await page.getByText('L[3] = 1 + 1 + 4 = 6', { exact:true }).waitFor();
+  await field('固定位置 i').selectOption('2');
+  await page.getByText('L[2] = 1 + 1 = 2', { exact:true }).waitFor();
+  await page.getByText('R[2] = 1 + 1 + 1 + 1 + 1 + 1 + 1 = 7', { exact:true }).waitFor();
+  await minima(1, 8, 2, 72);
+  for (let i = 0; i < 3; i++) await field('左端点 l').press('ArrowRight');
+  await minima(4, 8, 4, 41);
+  for (let i = 0; i < 4; i++) await field('右端点 r').press('ArrowLeft');
+  await minima(4, 4, 4, 2);
   await link('线段树').click();
   await result('(1, 6)');
   const first = page.getByRole('tab').first();

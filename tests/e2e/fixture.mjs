@@ -28,6 +28,11 @@ export const replies = {
   '带说明': '这是演示卡：\n' + json,
   '最短路': '演示如下：\n```json\n' + JSON.stringify({card: graph}) + '\n```',
   '兼容模式': JSON.stringify({data: [tree]}),
+  '子数组最小值之和': JSON.stringify({card: {
+    version: 1, engine: 'subarray-min-sum', title: '移动查询区间',
+    values: [6, 4, 7, 2, 5, 3, 8], range: [2, 7],
+  }}),
+  '网络流': JSON.stringify({version: 1, engine: 'unsupported'}),
   '未知模板': JSON.stringify({version: 1, engine: 'another'}),
   '残缺回复': json.slice(0, -1),
 };

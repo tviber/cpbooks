@@ -132,7 +132,10 @@ export async function generateCard(provider, model, prompt, origins) {
   }
   try {
     return parseCardResponse(text)
-  } catch {
+  } catch (error) {
+    if (error.code === 'unsupported_topic') {
+      throw new ApiError(422, error.code, '这个问题超出了现有模板的范围。可试试区间加法、子区间最小值之和或 Dijkstra 最短路。')
+    }
     throw new ApiError(422, 'invalid_card', '模型没有返回有效的演示卡片，请更换模型或修改问题。')
   }
 }

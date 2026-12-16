@@ -24,7 +24,7 @@ body:has(.lab) {background:#f7f9f8}
 .lab .legend {justify-content:center;gap:14px}
 .lab .legend span::before {content:"";display:inline-block;border-radius:50%;background:#269854;width:9px;height:9px;margin-right:6px}
 .lab .legend span+span::before {background:#dc8212}
-.lab :is(input:not([type=checkbox]),textarea,select) {background-color:white;border:1px solid #becdc5;border-radius:8px;padding:9px 11px;min-width:0;width:100%;font:inherit;line-height:1.45;color:inherit}
+.lab :is(input:not([type=checkbox],[type=range]),textarea,select) {background-color:white;border:1px solid #becdc5;border-radius:8px;padding:9px 11px;min-width:0;width:100%;font:inherit;line-height:1.45;color:inherit}
 .lab select {padding-right:36px}
 .lab input[type=checkbox] {accent-color:var(--accent);height:17px;width:17px;flex:none}
 .lab label:not(.check) {display:grid;gap:5px;min-width:0;flex:1 1 230px;font-size:15px}

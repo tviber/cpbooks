@@ -5,8 +5,8 @@
   import Workspace from './ui/Workspace.svelte';
   import { icons } from './ui/shared.js';
 
-  const links = [['', '线段树'], ['shortest','最短路'], ['contents','立体书'], ['generate','生成卡片'], ['providers','模型设置']];
-  const examples = cardExamples.map(spec => buildCard(spec));
+  const links = [['', '线段树'], ['shortest','最短路'], ['minima','区间最小值和'], ['contents','立体书'], ['generate','生成卡片'], ['providers','模型设置']];
+  const [tree, shortest, minima] = cardExamples.map(buildCard);
   function readRoute() {
     if (/^#(vector|binary)(?:\/|$)/.test(location.hash)) history.replaceState(null,'','#dijkstra');
     return location.hash;
@@ -45,7 +45,7 @@
   </header>
   <main class="lab">
     {#if page !== 'generate' && page !== 'providers'}
-      {#key page}<Card card={examples[page === 'shortest' ? 1 : 0]}/>{/key}
+      {#key page}<Card card={page === 'shortest' ? shortest : page === 'minima' ? minima : tree}/>{/key}
     {/if}
     {#if studio}<Workspace {page} />{/if}
   </main>

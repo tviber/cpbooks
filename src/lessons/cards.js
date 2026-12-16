@@ -1,5 +1,6 @@
 import { connects, dijkstraFrames, roadInk, routeTo } from './dijkstra.js';
 import { validateCard } from './cards/recipe.js';
+import { prepareMinima } from './cards/minima.js';
 import { treeFrames } from './cards/tree.js';
 
 export { cardExamples, CARD_SYSTEM_PROMPT, parseCardResponse, validateCard } from './cards/recipe.js';
@@ -48,7 +49,7 @@ function prediction(spec, frames) {
   const beforeFrame = tree ? spec.predict?.beforeOp ?? 1 : frames.findIndex(f => f.nodes[spec.target - 1].written);
   const index = beforeFrame < 0 ? frames.length - 1 : beforeFrame;
   const answer = frames[index].result;
-  const ask = tree ? spec.predict?.ask ?? '下一步操作后，根节点的最小值和权重和是多少？'
+  const ask = tree ? '执行「' + frames[index].label + '」后，根节点的最小值和权重和是多少？'
     : (beforeFrame < 0 ? '算法结束时，' : '检查边 ' + frames[index].label + ' 后，') + spec.nodes[spec.target - 1] + ' 的距离记录是多少？';
   const alternatives = tree
     ? [frames[index - 1].result, ...frames[index].nodes.map(n => n.value), '(0, 0)', '(1, 1)', '(2, 2)']
@@ -60,6 +61,7 @@ function prediction(spec, frames) {
 
 export function buildCard(input) {
   const spec = validateCard(input);
+  if (spec.engine === 'subarray-min-sum') return { spec, title: spec.title, minima: prepareMinima(spec.values) };
   const frames = spec.engine === 'dijkstra' ? graphFrames(spec) : treeFrames(spec);
   return { spec, title: spec.title, frames, quiz: prediction(spec, frames) };
 }
