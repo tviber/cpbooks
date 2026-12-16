@@ -7,13 +7,23 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "api": "node server/index.js",
+    "test:e2e": "npm run build && node tests/e2e/check.mjs"
   },
   "dependencies": {
-    "three": "^0.180.0"
+    "@ai-sdk/openai-compatible": "3.0.106",
+    "@ui-sdk/core": "0.1.0-beta.25",
+    "@ui-sdk/svelte": "0.1.0-beta.25",
+    "ai": "7.1.7",
+    "ipaddr.js": "2.5.0",
+    "svelte": "5.61.1",
+    "three": "^0.180.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "vite": "^7.1.7",
-    "playwright": "^1.56.1"
+    "@sveltejs/vite-plugin-svelte": "6.2.4",
+    "playwright": "^1.56.1",
+    "vite": "^7.1.7"
   }
 }
