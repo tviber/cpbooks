@@ -19,26 +19,3 @@ export function stepList(steps) {
 export function codeBlock(lines, active = lines.length - 1) {
   return `<ol class="code-lines">${lines.map((line, index) => `<li class="${index === active ? 'active' : ''}"><code>${escapeHtml(line)}</code></li>`).join('')}</ol>`;
 }
-
-export function shell() {
-  return `<header class="site-header">
-    <a class="brand" href="/" data-action="home-page" aria-label="纸上算法首页">${icons.book}<span>纸上算法</span></a>
-    <div class="header-tools"><button class="icon-button" data-action="drawer" aria-haspopup="dialog" aria-controls="study-drawer" title="播放设置" aria-label="播放设置">${icons.settings}</button></div>
-  </header>
-  <main class="studio" data-mode="dijkstra">
-    <section class="intro" aria-labelledby="lesson-title"><h1 id="lesson-title" tabindex="-1"></h1><p id="lesson-subtitle"></p></section>
-    <div class="map-switches" id="map-switches"><label for="map-scenario">场景</label><select id="map-scenario" name="map-scenario"><button><selectedcontent></selectedcontent></button></select><button id="map-compare" data-action="map-compare">比较路线</button></div>
-    <div id="stats" class="live-stats" aria-label="当前状态"></div>
-    <section class="scene-wrap" aria-label="立体书实验台"><div id="scene" class="scene"></div></section>
-    <div class="interaction-area">
-      <div id="controls" class="control-dock" aria-label="实验操作"></div>
-      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
-    </div>
-    <span class="scene-hint">拖动旋转 · 双指缩放</span>
-    <div class="scene-tools"><button class="round-button" data-action="home" title="恢复视角" aria-label="恢复视角">${icons.view}</button><button class="round-button" data-action="reset-current" title="重置实验" aria-label="重置实验">${icons.reset}</button></div>
-  </main>
-  <dialog id="study-drawer" class="study-drawer" aria-labelledby="drawer-title">
-    <div class="drawer-heading"><h2 id="drawer-title">播放设置</h2><button class="icon-button" data-action="close-drawer" aria-label="关闭设置">${icons.close}</button></div>
-    <div class="drawer-content"><div id="settings"></div><div id="accessible-model"></div></div>
-  </dialog>`;
-}

@@ -36,6 +36,12 @@ jobs:
       - name: Build website
         run: npm run build
 
+      - name: Install Chromium for mock-provider playtest
+        run: npx playwright install --with-deps chromium
+
+      - name: Playtest generated cards with a mock provider
+        run: node tests/e2e/check.mjs
+
   deploy:
     name: Trigger server deployment
     needs: verify

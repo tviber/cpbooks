@@ -1,3 +1,11 @@
 node_modules/
 dist/
 .DS_Store
+
+# Local provider credentials and test artifacts
+.env
+.env.*
+!.env.example
+.cpbooks/
+playwright-report/
+test-results/

@@ -1,0 +1,47 @@
+.lab-head, .lab {--accent:#136c50;--accent-hover:#0d553e;--control-text:14px;--line:#d9e1dc;--ink:#142f24;color:var(--ink);font-size:16px;line-height:1.55}
+body:has(.lab) {background:#f7f9f8}
+.lab-head,.lab-head nav,.lab .row,.lab .between,.lab .legend,.lab .check,.lab [role=tablist],.lab .models>div {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lab-head,.lab .between {justify-content:space-between}
+.lab-head {background:white;border-bottom:1px solid var(--line);padding:16px max(4%,(100% - 1100px)/2)}
+.lab-head nav {gap:clamp(8px,2vw,24px)}
+.lab-head nav a {text-decoration:none;color:#526059;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+.lab-head nav a:hover,.lab-head nav a[aria-current] {color:var(--accent);border-color:currentColor}
+.lab {margin:clamp(20px,4vw,46px) auto 60px;width:min(960px,95%);overflow-wrap:anywhere}
+.lab h1,.lab h2,.lab p {margin:0}
+.lab h1 {font-size:clamp(21px,3vw,29px);letter-spacing:-.02em;line-height:1.4}
+.lab h2 {font-size:18px}
+.lab .sheet {border:1px solid #dce4de;background:#fff;border-radius:19px;padding:clamp(14px,3vw,26px);box-shadow:0 3px 9px #14392904;margin:18px 0}
+.lab .sheet:not(.between)>*+*,.lab [role=tabpanel]>p {margin-top:14px}
+.lab p,.lab small,.lab .legend {color:#4b5e56}
+.lab small,.lab .legend {font-size:14px}
+.lab .steps {overflow:auto;padding:3px}
+.lab [role=tablist] {flex-wrap:nowrap;gap:4px;width:max-content}
+.lab [role=tab] {border:none;background:transparent;border-radius:24px;color:#626f68;font-weight:500;font-size:15px}
+.lab [role=tab]:hover {background:#f4f6f5}
+.lab [role=tab][aria-selected=true],.lab [aria-pressed=true] {color:#104a34;background:#e6f3ec;font-weight:650}
+.lab .result {border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.lab .result strong {font-size:22px}
+.lab .legend {justify-content:center;gap:14px}
+.lab .legend span::before {content:"";display:inline-block;border-radius:50%;background:#269854;width:9px;height:9px;margin-right:6px}
+.lab .legend span+span::before {background:#dc8212}
+.lab :is(input:not([type=checkbox]),textarea,select) {background-color:white;border:1px solid #becdc5;border-radius:8px;padding:9px 11px;min-width:0;width:100%;font:inherit;line-height:1.45;color:inherit}
+.lab select {padding-right:36px}
+.lab input[type=checkbox] {accent-color:var(--accent);height:17px;width:17px;flex:none}
+.lab label:not(.check) {display:grid;gap:5px;min-width:0;flex:1 1 230px;font-size:15px}
+.lab .check {cursor:pointer;flex-wrap:nowrap;font-size:15px;gap:6px}
+.lab .row,.lab .between.sheet {align-items:end}
+.lab .row input {flex:1 1 210px}
+.lab .models {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:6px;max-height:300px;overflow:auto}
+.lab .models>div {flex-wrap:nowrap;justify-content:space-between}
+.lab .models button {min-height:30px;padding:2px 10px}
+.lab [role=alert] {color:#aa331e;margin-top:15px}
+.lab a {color:var(--accent)}
+.lab :focus-visible:not(h1) {outline:2px solid var(--accent);outline-offset:1px}
+.lab h1:focus {outline:none}
+@media(max-width:600px) {
+ .lab-head {padding:10px 3%;gap:4px}
+ .lab-head nav {width:100%;justify-content:space-between}
+ .lab-head nav a {font-size:14px}
+ .lab .sheet {border-radius:14px}
+ .lab [role=tab] {font-size:14px;padding:7px 11px}
+}
